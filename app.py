@@ -1,5 +1,5 @@
 import os
-import pymysql
+import pymysql  # type: ignore[import-untyped]
 from flask import Flask, jsonify
 
 app = Flask(__name__)
