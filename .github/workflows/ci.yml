@@ -14,6 +14,14 @@ jobs:
       - name: Display student name
         run: |
           echo "My name is Tvisha Contractor"
+      - name: Print variable and secret
+        env:
+          MY_VAR: ${{ vars.STUDENT_NAME }}
+          MY_SECRET: ${{ secrets.CLASS_SECRET }}
+        run: |
+          echo "Variable: $MY_VAR"
+          echo "Secret: $MY_SECRET"
+          if [ -n "$MY_SECRET" ]; then echo "Secret is set"; else echo "Secret is missing"; fi
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
