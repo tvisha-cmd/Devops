@@ -1,6 +1,7 @@
 name: epita-flask
 services:
   web:
+    privileged: true
     build: .
     image: epita-flask:development
     ports:

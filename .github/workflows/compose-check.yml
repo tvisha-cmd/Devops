@@ -1,0 +1,17 @@
+name: compose-security-check
+on:
+  push:
+    branches: [ci-security-check]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check compose.yaml for unsafe settings
+        run: |
+          fail=0
+          if grep -nE 'privileged:[[:space:]]*true' compose.yaml; then echo "FAIL: privileged container"; fail=1; fi
+          if grep -nE '^[[:space:]]*user:[[:space:]]*"?0"?[[:space:]]*$' compose.yaml; then echo "FAIL: running as root"; fail=1; fi
+          if grep -nE 'PASSWORD:[[:space:]]*[A-Za-z0-9]' compose.yaml; then echo "FAIL: hardcoded password"; fail=1; fi
+          if [ "$fail" -eq 0 ]; then echo "PASS: compose looks safe"; fi
+          exit $fail
